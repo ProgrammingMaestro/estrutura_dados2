@@ -1,0 +1,4 @@
+#ifndef ESTACIONAMENTO_H
+#define ESTACIONAMENTO_H
+
+#endif /* ESTACIONAMENTO_H */
