@@ -1,34 +1,44 @@
 #include "fila.h"
 #include <stdlib.h>
+#include <stdio.h>
 
-NoFila* fila_criar_no(Carro* carro) {
-    No *novo = (NoFila*)malloc(sizeof(NoFila));
-    if (novo == NULL) {
-        printf("Erro ao alocar memoria.\n");
-        exit(1);
-    }
+//privada
+static NoFila* fila_criar_no(Carro* carro) {
+    NoFila *novo = (NoFila*)malloc(sizeof(NoFila));
+    if (novo == NULL) return NULL;
     novo->carro = carro;
     novo->prox = NULL;
     return novo;
 }
 
+Fila* fila_criar() {
+    Fila* fila = (Fila*)(malloc(sizeof(Fila)));
+
+    if (fila == NULL) return NULL;
+
+    fila->frente = NULL;
+    fila->tras = NULL;
+    fila->tamanho = 0;
+    
+    return fila;
+}
 
 int fila_inserir(Fila* fila, Carro* carro) {
-    if (fila == NULL) return 0;
+    if (fila == NULL || carro == NULL) return 0;
 
-    NoFila* no = criar_no(carro);
+    NoFila* no = fila_criar_no(carro);
     if (no == NULL) return 0;
 
     if(fila->frente == NULL)  //fila vazia
     {
         fila->frente = no;
-        fila->tras = NULL;
+        fila->tras = no;
     } 
     else 
     {
-        no->proximo = lista->frente;
-        lista->frente = no;
-
+        NoFila* ultimo = fila->tras;
+        ultimo->prox = no;
+        fila->tras = no;
     }
 
     fila->tamanho += 1;
@@ -36,26 +46,33 @@ int fila_inserir(Fila* fila, Carro* carro) {
 }
 
 Carro* fila_remover(Fila* fila) {
-    if (fila == NULL) return 0;
-    Carro* c = fila->items[fila->frente];
-    NoFila* frente = fila->frente;
-    fila->frente = frente->prox;
+    if (fila == NULL || fila->tamanho == 0 || fila->frente == NULL) return NULL; //Redundante mas correto
+    
+    NoFila* no = fila->frente;
+    Carro* c = no->carro;
+
+    fila->frente = no->prox;
+
+    free(no);
     fila->tamanho -= 1;
+
+    if (fila->frente == NULL) fila->tras = NULL;
     return c;
 }
 
-Carro* fila_peek(Fila*) {
-    if (!fila == NULL) return NULL;
-    return &fila->items[fila->frente];
+Carro* fila_peek(Fila* fila) {
+    if (fila == NULL || fila->frente == NULL) return NULL;
+    NoFila* no = fila->frente;
+    return no->carro;
 }
 
 void fila_destruir(Fila* fila) {
     if (fila == NULL) return; 
-    NoFila* no = fila->frente;
-    while (no->prox != NULL) {
-        NoFila* prox = no->prox;
-        free(no);
-        no = prox;
+    NoFila* atual = fila->frente;
+    while (atual != NULL) {
+        NoFila* prox = atual->prox;
+        free(atual);
+        atual = prox;
     }
     free(fila);
 }
@@ -63,11 +80,14 @@ void fila_destruir(Fila* fila) {
 void fila_imprime(Fila* fila) {
     if(!fila) return;
     NoFila* atual = fila->frente;
-    Carro* c = atual->carro;
+    printf("fila: ");
+    if(fila->frente == NULL) {
+        printf("vazia");
+    } 
     while (atual != NULL)
     {
-        carro_imprime(c);
+        carro_imprime(atual->carro);
         atual = atual->prox;
-        c = atual->carro;
     }
+    printf("\n");
 }

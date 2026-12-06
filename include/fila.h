@@ -22,5 +22,4 @@ typedef struct Fila {
     int tamanho;
 } Fila;
 
-
 #endif // FILA_H
