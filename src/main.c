@@ -58,6 +58,7 @@ int main(void) { //int argc, char *argv[]
         switch (opcao) {
             case 0: //ENCERRAR
                 deve_fechar = true;
+                printf("Fechando...");
                 break;
             case 1: //ESTACIONAR
                 printf("selecione um id \n");
@@ -77,8 +78,10 @@ int main(void) { //int argc, char *argv[]
                 printf("WARN: Opcao invalida/nao existente.\n");
                 break;
         }
-        printf("Voltando para o Menu em 2 segundos\n");
-        sleep_ms(2000);
+        if (opcao != 0) {
+            printf("Voltando para o Menu em 2 segundos\n");
+            sleep_ms(2000);
+        }
     }
     return 0;
 }
