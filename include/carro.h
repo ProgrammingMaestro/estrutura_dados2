@@ -18,8 +18,9 @@ typedef struct Carro {
 } Carro;
 
 inline static void carro_imprime(Carro* carro) {
+    if (carro != NULL)
     printf("{id:%d, tamanho_cm:%d, inicio_cm:%d, estacionado:%s}", 
-        carro->id, carro->tamanho_cm, carro->inicio_cm, carro->estacionado ? "false" : "true");
+        carro->id, carro->tamanho_cm, carro->inicio_cm < 0 ? (-1) : carro->inicio_cm, carro->estacionado ? "true" : "false");
 }
 
 #endif /* CARRO_H */
