@@ -117,8 +117,8 @@ No* avl_inserir(No *raiz, int chave) {
 
     //passou por tudo isso agora retorna a raiz original de onde voce inseriu
     //tem um pequeno bug que tecnicamente se voce passar qualquer no mesmo que ele nao seja a raiz verdadeira da arvore
-    //vai ser capaz de inserir nesse no como se ele fosse a raiz da arvore, dependendo do uso pode gerar UB (undefined behaviour)
-    //irrelevante para o nosso caso de uso
+    //vai ser capaz de inserir nesse no como se ele fosse a verdadeira raiz da arvore, dependendo do uso pode ser um comportamento indesejado 
+    //porem, irrelevante para o nosso caso de uso, apenas uma observacao
     return raiz;
 }
 

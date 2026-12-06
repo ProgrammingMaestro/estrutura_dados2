@@ -2,31 +2,57 @@
 #define HASHTABLE_H
 
 #include <stdint.h>
+#include "carro.h" //Vai servir como Nó pro vetor de TabelaHash
 
 /**
- * @brief struct para armazenar dados de Carro
+ * @brief Estrutura da tabela hash
+ * @param **vetor vetor de m posicoes 
  */
-typedef struct Carro {
-    int matricula;
-    const char *nome;
-} Carro;
+typedef struct TabelaHash {
+    Carro **vetor; //utilizado para fazer encadeamento separado (separate chaining)
+    int m; //tamanho/capacidade da tabela
+    int n; //número de elementos/chaves
+} TabelaHash;
+
+
+/**
+ * @brief cria uma tabela hash vazia de m posicoes
+ *
+ * @param m tamanho da tabela (primo)
+ * @return TabelaHash* tabela criada OU NULL se faltar memoria
+ */
+TabelaHash* ht_criar(int m);
+
+/**
+ * @brief libera todos registros de uma TabelaHash
+ */
+void ht_destruir(TabelaHash *tabela);
+
+ /**
+  * @brief calcula o fator de carga n/m da tabela
+  * 
+  * @param tabela 
+  * @return double 
+  */
+double ht_fatorCarga(TabelaHash *tabela);
 
 /**
  * @brief busca o ponteiro carro pela chave k na tabela t
  * 
- * @param t array com ponteiros para Carro
+ * @param tabela TabelaHash
  * @param k chave
- * @return Carro* ponteiro carro OU NULL
+ * @return Carro* id OU NULL
  */
-Carro* ht_buscar(Carro *t[], int k);
+Carro* ht_buscar(TabelaHash *tabela, int k);
 
 /**
- * @brief Inserir ponteiro Carro a na tabela de ponteiros de Carro t 
+ * @brief Cria um Carro e insere ele na tabela
  * 
- * @param t array com ponteiros para Carro
- * @param a ponteiro Carro para inserir
+ * @param id 
+ * @param tam 
+ * @return Carro* 
  */
-void ht_inserir(Carro *t[], Carro *a);
+Carro* ht_inserir(TabelaHash *tabela, int id, int tamanho);
 
 /**
  * @brief remove a chave k na tabela t
@@ -34,7 +60,7 @@ void ht_inserir(Carro *t[], Carro *a);
  * @param t array com ponteiros para Carro
  * @param k chave para remover
  */
-void ht_remover(Carro *t[], int k);
+void ht_remover(TabelaHash *tabela, int k);
 
 /**
  * @brief probabilidade de colisao 
@@ -43,33 +69,17 @@ void ht_remover(Carro *t[], int k);
  * @param m tamanho tabela
  * @return double resultado em decimal
  */
-double ht_probColisao(int n, int m);
+double ht_probColisao(TabelaHash *tabela);
 
 /**
- * @brief metodo da divisao
+ * @brief metodo da divisao: h(k) = k mod m
  * 
+ * @param m tamanho da tabela
  * @param k chave
- * @param m tamanho tabela
- * @return int 
+ * @return int indice na tabela
  */
 int ht_hDiv(int k, int m);
 
-/**
- * @brief metodo da multiplicacao
- * 
- * @param k Chave de 32 bits sem sinal
- * @param p Expoente da potencia de 2
- * @return unsigned int indice
- */
-unsigned int ht_hMult(uint32_t k, unsigned int p);
+void ht_imprimir(TabelaHash *tabela);
 
-/**
- * @brief 
- * 
- * @param s string entrada
- * @param m tamanho tabela
- * @return unsigned int incide
- */
-unsigned int ht_hTexto(const char *s, unsigned int m);
-
-#endif
+#endif //HASHTABLE_H

@@ -38,33 +38,99 @@ No* avl_criarNo(int chave);
 int avl_altura(No *n);
 
 /**
- * @brief Compara se a > b e retorna 0 (falso) ou 1 (verdadeiro) em int 
+ * @brief Compara se a > b e retorna o maior valor 
  * 
  * @param a 
  * @param b 
  * @return int 
  */
 int  avl_maior(int a, int b);
+
+/**
+ * @brief 
+ * 
+ * @param n 
+ */
 void avl_atualizarAltura(No *n);
+
+/**
+ * @brief 
+ * 
+ * @param n 
+ * @return int 
+ */
 int  avl_fatorBalanceamento(No *n);
 
-/* ---- Parte 5: rotacoes ---- */
+/**
+ * @brief 
+ * 
+ * @param y 
+ * @return No* 
+ */
 No* avl_rotacaoDireita(No *y);
+
+/**
+ * @brief 
+ * 
+ * @param x 
+ * @return No* 
+ */
 No* avl_rotacaoEsquerda(No *x);
 
-/* ---- Parte 6: insercao ---- */
+/**
+ * @brief 
+ * 
+ * @param n 
+ * @return No* 
+ */
+No* avl_minimo(No *n);
+
+/**
+ * @brief 
+ * 
+ * @param raiz 
+ * @param chave 
+ * @return No* 
+ */
 No* avl_inserir(No *raiz, int chave);
 
-/* ---- Parte 7: remocao ---- */
-No* avl_minimo(No *n);
+/**
+ * @brief 
+ * 
+ * @param raiz 
+ * @param chave 
+ * @return No* 
+ */
 No* avl_remover(No *raiz, int chave);
 
-/* ---- Verificacao do invariante (caderno de remocao) ---- */
+/**
+ * @brief 
+ * 
+ * @param n 
+ * @return int 
+ */
 int avl_alturaReal(No *n);
+
+/**
+ * @brief 
+ * 
+ * @param n 
+ * @return int 
+ */
 int avl_ehAVL(No *n);
 
-/* ---- Auxiliares (nao fazem parte do material das aulas) ---- */
-void avl_emOrdem(No *raiz);     /* imprime o percurso em ordem */
+/**
+ * @brief 
+ * 
+ * @param raiz 
+ */
+void avl_emOrdem(No *raiz);
+
+/**
+ * @brief 
+ * 
+ * @param raiz 
+ */
 void avl_liberarArvore(No *raiz);
 
-#endif /* AVL_H */
+#endif // AVL_H
