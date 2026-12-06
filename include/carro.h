@@ -10,10 +10,10 @@
  */
 typedef struct Carro {
     int id;
-    int tamanho_cm = 0;
-    int inicio_cm = 0;
-    struct Carro *prox = NULL;
-    bool estacionado = false;
+    int tamanho_cm;
+    int inicio_cm;
+    struct Carro *prox;
+    bool estacionado;
 } Carro;
 
 inline static void carro_imprime(Carro* carro) {
