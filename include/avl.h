@@ -1,13 +1,12 @@
 #ifndef AVL_H
 #define AVL_H
 
+#include "carro.h"
 /*
  * avl.h - Arvore AVL (Estrutura de Dados 2)
  *
  * Convencao adotada (a mesma das aulas e da prova):
- *   - altura de arvore vazia (NULL) = -1
- *   - altura de folha               =  0
- *   - FB(n) = altura(n->esq) - altura(n->dir)
+ *   FB(n) = altura(n->esq) - altura(n->dir)
  */
 
 /**
@@ -15,122 +14,40 @@
  * 
  */
 typedef struct No {
-    int chave;
+    Carro* carro;
     struct No *esq;
     struct No *dir;
     int altura;
 } No;
 
-/**
- * @brief Cria e retorna um novo ponteiro No com a chave 
- * 
- * @param chave 
- * @return No* 
- */
-No* avl_criarNo(int chave);
+No* avl_criarNo(Carro* carro);
 
-/**
- * @brief Acessa o No pelo ponteiro e retorna a sua altura
- * 
- * @param n 
- * @return int 
- */
-int avl_altura(No *n);
+int avl_altura(No *raiz);
 
-/**
- * @brief Compara se a > b e retorna o maior valor 
- * 
- * @param a 
- * @param b 
- * @return int 
- */
 int  avl_maior(int a, int b);
 
-/**
- * @brief 
- * 
- * @param n 
- */
-void avl_atualizarAltura(No *n);
+void avl_atualizarAltura(No *raiz);
 
-/**
- * @brief 
- * 
- * @param n 
- * @return int 
- */
-int  avl_fatorBalanceamento(No *n);
+int  avl_fatorBalanceamento(No *raiz);
 
-/**
- * @brief 
- * 
- * @param y 
- * @return No* 
- */
 No* avl_rotacaoDireita(No *y);
 
-/**
- * @brief 
- * 
- * @param x 
- * @return No* 
- */
 No* avl_rotacaoEsquerda(No *x);
 
-/**
- * @brief 
- * 
- * @param n 
- * @return No* 
- */
-No* avl_minimo(No *n);
+No* avl_minimo(No *raiz);
 
-/**
- * @brief 
- * 
- * @param raiz 
- * @param chave 
- * @return No* 
- */
-No* avl_inserir(No *raiz, int chave);
+No* avl_inserir(No *raiz, Carro* carro);
 
-/**
- * @brief 
- * 
- * @param raiz 
- * @param chave 
- * @return No* 
- */
-No* avl_remover(No *raiz, int chave);
+No* avl_remover(No *raiz, int inicio_cm);
 
-/**
- * @brief 
- * 
- * @param n 
- * @return int 
- */
-int avl_alturaReal(No *n);
+No* avl_buscarInicio(No *raiz, int inicio_cm);
 
-/**
- * @brief 
- * 
- * @param n 
- * @return int 
- */
-int avl_ehAVL(No *n);
+int avl_alturaReal(No *raiz);
 
-/**
- * @brief 
- * 
- * @param raiz 
- */
+int avl_ehAVL(No *raiz);
+
 void avl_emOrdem(No *raiz);
 
-/**
- * @brief 
- * 
- * @param raiz 
- */
 void avl_liberarArvore(No *raiz);
 
 #endif // AVL_H
