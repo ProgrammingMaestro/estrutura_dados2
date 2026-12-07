@@ -42,6 +42,7 @@ void ht_destruir(TabelaHash *tabela) {
 }
 
 Carro* ht_buscar(TabelaHash *tabela, int k) {
+    if(tabela == NULL) return NULL;
     Carro *c = tabela->vetor[ht_hDiv(k, tabela->m)];
     while (c != NULL && c->id != k)
         c = c->prox;
@@ -99,6 +100,7 @@ void ht_remover(TabelaHash *tabela, int k) {
 }
 
 double ht_probColisao(TabelaHash *tabela) {
+    if (tabela == NULL || tabela->m == 0) return 0.0;
     int m = tabela->m;
     int n = tabela->n;
     double semColisao = 1.0;
@@ -119,6 +121,10 @@ double ht_fatorCarga(TabelaHash *tabela) {
 
 void ht_imprimir(TabelaHash *tabela) {
     int tamanho_metros_inteiro, tamanho_metros_decimal, inicio_metros_inteiro, inicio_metros_decimal;
+    if (tabela == NULL) {
+        printf("(tabela NULL)\n");
+        return;
+    }
     for (int i = 0; i < tabela->m ; i++) {
         printf("[%d] ->", i);
         Carro *atual = tabela->vetor[i];
