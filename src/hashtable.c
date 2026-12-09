@@ -67,9 +67,9 @@ Carro* ht_inserir(TabelaHash *tabela, int id, int tamanho_cm) {
     if( ht_buscar(tabela, id) != NULL ) return NULL; //nao permite id que ja existe
 
     Carro* novo = (Carro*)(malloc(sizeof(Carro))); //Esse daqui eh um No que foi criado para inserir no vetor da tabela ou no fim da lista encadeada dos Nos com o mesmo indice
-    if (novo == NULL) { //https://stackoverflow.com/questions/79005467/how-do-i-safely-handle-memory-allocation-errors-in-c
-        fprintf(stderr, "ht_inserir: falha ao alocar Carro\n");
-        exit(1);
+    if (novo == NULL) {
+        printf("ht_inserir: falha ao alocar Carro\n");
+        return NULL;
     }
     indice = ht_hDiv(id, tabela->m); //calcula o indice usando o metodo da divisao, transformando o id do carro em posicao na tabela 
     novo->id = id;
@@ -111,7 +111,7 @@ double ht_probColisao(TabelaHash *tabela) {
 }
 
 int ht_hDiv(int k, int m) {
-    if (m <= 0) return;
+    if (m <= 0) return -1;
     return ((k % m) + m) % m;
 }
 
