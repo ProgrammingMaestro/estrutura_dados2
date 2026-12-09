@@ -127,5 +127,6 @@ int main(void) { //int argc, char *argv[]
             sleep_ms(2000);
         }
     }
+    estacionamento_destruir(&estacionamento);
     return 0;
 }
