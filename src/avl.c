@@ -133,6 +133,7 @@ No* avl_inserir(No *raiz, Carro* carro) {
 
 //aqui são as funções para remoção, também retiradas dos pdfs 
 No* avl_minimo(No *raiz) {
+    if (raiz == NULL) return NULL;
     while (raiz->esq != NULL)
         raiz = raiz->esq;
     return raiz;
@@ -232,7 +233,7 @@ int avl_ehAVL(No *raiz) {
 }
 
 void avl_emOrdem(No *raiz) {
-    if (raiz == NULL) return;
+    if (raiz == NULL || raiz->carro == NULL) return;
     avl_emOrdem(raiz->esq);
     printf("%d ", raiz->carro->inicio_cm);
     avl_emOrdem(raiz->dir);
