@@ -14,6 +14,7 @@ https://stackoverflow.com/questions/50787309/im-not-understanding-why-my-hashtab
 */
 
 TabelaHash* ht_criar(int m) {
+    if (m <= 0) return NULL;
     TabelaHash *tabela = (TabelaHash*)malloc(sizeof(TabelaHash));
     if (tabela == NULL) return NULL;
     tabela->vetor = (Carro**) calloc( (size_t)(m) , sizeof(Carro*) ); //Inicializa o vetor dentro da tabela com a quantidade m de ponteiors para carros (Nos) todos NULL
@@ -110,6 +111,7 @@ double ht_probColisao(TabelaHash *tabela) {
 }
 
 int ht_hDiv(int k, int m) {
+    if (m <= 0) return;
     return ((k % m) + m) % m;
 }
 
