@@ -62,11 +62,11 @@ int main(void) { //int argc, char *argv[]
     int opcao = 0;
     int id = 0;
     int tamanho = 0;
-    printf("Selecione o tamanho M da via (em centimetros inteiros):\n");
-    fgets(buffer, sizeof(buffer), stdin);
-    int M_cm = (int) (atoi(buffer));
+    int M_cm = 0;
+    M_cm = pedir_int("Selecione o tamanho M da via (em centimetros inteiros): ");
     printf("M: %d cm <=> %.2f m\n", M_cm, ((float)M_cm/100));
-
+    if (M_cm <= 0) fprintf(stderr, "ERRO tamanho da via deve ser positivo");
+    
     Fila* fila = fila_criar();
     TabelaHash* ht = ht_criar(TAMANHO_HASHTABLE_CARROS);
 
@@ -78,6 +78,8 @@ int main(void) { //int argc, char *argv[]
     Estacionamento estacionamento = estacionamento_iniciar(M_cm, fila, ht);
 
     bool deve_fechar = 0;
+    
+
     while (!deve_fechar) {
         printf("------------- MENU -------------\n");
         printf("TAMANHO DA VIA: %d\n", M_cm);
@@ -87,9 +89,7 @@ int main(void) { //int argc, char *argv[]
         printf("03: BUSCAR VEICULO (NAO IMPLEMENTADA)\n");
         printf("04: LISTAR VEICULO (NAO IMPLEMENTADA)\n");
         printf("05: MOSTRAR ESTACIONAMENTO\n");
-        fgets(buffer, sizeof(buffer), stdin);
-        opcao = atoi(buffer);
-
+        opcao = pedir_int("opcao:");
         printf("opcao: %d\n", opcao);
         switch (opcao) {
             case 0: //ENCERRAR
